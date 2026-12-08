@@ -1,7 +1,5 @@
-import { categories } from '../data/products';
-
 export default function SearchFilter({
-  search,
+  categories, maxPrice, search,
   setSearch,
   category,
   setCategory,
@@ -101,8 +99,8 @@ export default function SearchFilter({
           <input
             type="range"
             min="20"
-            max="300"
-            step="10"
+            max={maxPrice}
+            step="1"
             value={priceRange}
             onChange={(e) => setPriceRange(Number(e.target.value))}
             className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"

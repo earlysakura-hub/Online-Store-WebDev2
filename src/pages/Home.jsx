@@ -1,14 +1,15 @@
 import { useState, useMemo } from 'react';
-import { products } from '../data/products';
+import { useProducts } from '../lib/products';
 import ProductCard from '../components/ProductCard';
 import SearchFilter from '../components/SearchFilter';
 
 export default function Home() {
+  const { products, loading, error } = useProducts();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
   const [availability, setAvailability] = useState('All');
   const [sortBy, setSortBy] = useState('name-asc');
-  const [priceRange, setPriceRange] = useState(300);
+  const [priceRange, setPriceRange] = useState(null);
 
   const filteredProducts = useMemo(() => {
     let result = [...products];
@@ -35,7 +36,7 @@ export default function Home() {
     }
 
     // Price
-    result = result.filter((p) => p.price <= priceRange);
+    result = result.filter((p) => priceRange == null || p.price <= priceRange);
 
     // Sort
     switch (sortBy) {
@@ -61,8 +62,10 @@ export default function Home() {
     }
 
     return result;
-  }, [search, category, availability, sortBy, priceRange]);
+  }, [products, search, category, availability, sortBy, priceRange]);
 
+  if (loading || error) return <p role="status" className="p-10">{error || "Loading products..."}</p>;
+  const maxPrice = Math.max(300, ...products.map(p => Math.ceil(p.price)));
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Hero */}
@@ -77,7 +80,7 @@ export default function Home() {
       </div>
 
       {/* Filters */}
-      <SearchFilter
+      <SearchFilter maxPrice={maxPrice} categories={[...new Set(["All", ...products.map(p => p.category)])]}
         search={search}
         setSearch={setSearch}
         category={category}
@@ -86,7 +89,7 @@ export default function Home() {
         setAvailability={setAvailability}
         sortBy={sortBy}
         setSortBy={setSortBy}
-        priceRange={priceRange}
+        priceRange={priceRange ?? maxPrice}
         setPriceRange={setPriceRange}
       />
 

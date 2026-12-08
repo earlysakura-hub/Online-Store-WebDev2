@@ -1,19 +1,27 @@
-import { Link, useLocation } from 'react-router-dom';
-import { useCart } from '../context/CartContext';
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 
 export default function Header() {
   const { cartCount } = useCart();
+  const { user, profile, signOut } = useAuth();
+  const navigate = useNavigate();
   const location = useLocation();
 
   const isActive = (path) =>
     location.pathname === path
-      ? 'text-indigo-600 font-semibold'
-      : 'text-gray-600 hover:text-indigo-600';
+      ? "text-indigo-600 font-semibold"
+      : "text-gray-600 hover:text-indigo-600";
+
+  async function handleLogout() {
+    await signOut();
+    navigate("/");
+  }
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between gap-3 h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
             <div className="w-9 h-9 bg-indigo-600 rounded-lg flex items-center justify-center">
@@ -32,23 +40,62 @@ export default function Header() {
               </svg>
             </div>
             <span className="text-xl font-bold text-gray-900">
-              SAIT<span className="text-indigo-600">Store</span>
+              Core<span className="text-indigo-600">Supply</span>
             </span>
           </Link>
 
           {/* Nav */}
           <nav className="hidden sm:flex items-center gap-8">
-            <Link to="/" className={`text-sm transition-colors ${isActive('/')}`}>
+            <Link
+              to="/"
+              className={`text-sm transition-colors ${isActive("/")}`}
+            >
               Products
             </Link>
             <Link
               to="/cart"
-              className={`text-sm transition-colors ${isActive('/cart')}`}
+              className={`text-sm transition-colors ${isActive("/cart")}`}
             >
               Cart
             </Link>
+            {user && profile?.role === 'admin' && (
+              <Link
+                to="/admin"
+                className={`text-sm transition-colors ${isActive("/admin")}`}
+              >
+                Admin
+              </Link>
+            )}
           </nav>
-
+          {/* Account */}
+          {user ? (
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-gray-600 hidden sm:inline">
+                Hi, {profile?.full_name || user.email}
+              </span>
+              <button
+                onClick={handleLogout}
+                className="text-sm text-gray-600 hover:text-indigo-600"
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-3">
+              <Link
+                to="/login"
+                className="text-sm text-gray-600 hover:text-indigo-600"
+              >
+                Login
+              </Link>
+              <Link
+                to="/register"
+                className="text-sm bg-indigo-600 text-white px-3 py-2 rounded-full hover:bg-indigo-700"
+              >
+                Register
+              </Link>
+            </div>
+          )}
           {/* Cart Button */}
           <Link
             to="/cart"
@@ -70,7 +117,7 @@ export default function Header() {
             <span className="text-sm font-medium hidden sm:inline">Cart</span>
             {cartCount > 0 && (
               <span className="absolute -top-1 -right-1 bg-indigo-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-                {cartCount > 99 ? '99+' : cartCount}
+                {cartCount > 99 ? "99+" : cartCount}
               </span>
             )}
           </Link>

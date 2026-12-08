@@ -1,15 +1,16 @@
 import { useParams, Link } from 'react-router-dom';
-import { products } from '../data/products';
+import { useProducts } from '../lib/products';
 import { useCart } from '../context/CartContext';
 import { useState } from 'react';
 
 export default function ProductDetail() {
   const { id } = useParams();
-  const product = products.find((p) => p.id === Number(id));
+  const { products: [product], loading, error } = useProducts(id);
   const { addToCart } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
+  if (loading || error) return <p role="status" className="p-10">{error || "Loading products..."}</p>;
   if (!product) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16 text-center">
@@ -129,7 +130,7 @@ export default function ProductDetail() {
             <div className="flex justify-between text-sm">
               <span className="text-gray-500">Release Date</span>
               <span className="font-medium text-gray-900">
-                {new Date(product.releaseDate).toLocaleDateString('en-US', {
+                {!product.releaseDate ? "N/A" : new Date(product.releaseDate + "T00:00:00").toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric',
