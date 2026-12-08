@@ -1,3 +1,14 @@
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file defines the page structure and navigation routes for the store.
+ * It receives navigation events and renders the page requested by the browser.
+ * It wraps the pages with shared authentication and cart state providers.
+ * It connects product, cart, login, registration, and admin pages.
+ * It displays the common header, main content, and footer.
+ */
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { CartProvider } from "./context/CartContext";
 import { AuthProvider } from "./context/AuthContext";
@@ -9,6 +20,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Admin from "./pages/Admin";
 
+// Combine the shared providers and all application routes.
 export default function App() {
   return (
     <BrowserRouter>

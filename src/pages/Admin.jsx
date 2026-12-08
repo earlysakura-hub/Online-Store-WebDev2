@@ -1,8 +1,20 @@
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file provides the administrator's product management page.
+ * It receives the current user's profile and product records from shared hooks.
+ * It prevents non-admin profiles from opening the management form.
+ * It sends validated form values to the REST API to add or edit products.
+ * It displays inventory records and controls for saving or deleting items.
+ */
+
 import { useState } from 'react';
 import { request, useProducts } from '../lib/products';
 
 import { useAuth } from '../context/AuthContext';
 
+// Show the inventory editor only to admin profiles.
 export default function Admin() {
   const { profile } = useAuth();
 
@@ -22,6 +34,7 @@ export default function Admin() {
   return <Inventory />;
 }
 
+// Submit product changes and refresh the inventory list.
 function Inventory() {
   const { products, loading, error, reload } = useProducts();
   const [edit, setEdit] = useState(null);

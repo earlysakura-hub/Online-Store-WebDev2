@@ -1,6 +1,18 @@
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file displays one product in the storefront grid.
+ * It receives a product record from the product listing page.
+ * It checks the stock status and reads the shopping cart action from context.
+ * It provides buttons to open product details or add an available item to the cart.
+ * It displays the product image, category, price, rating, and availability.
+ */
+
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
+// Show product details and disable cart actions for unavailable items.
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
 

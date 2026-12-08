@@ -1,8 +1,20 @@
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file shares account and profile information across React pages.
+ * It receives Supabase session changes and user actions such as login or logout.
+ * It retrieves the signed-in user's profile from the database.
+ * It exposes authentication actions and the current user's verified profile state.
+ * It supplies account data to the header and protected admin page.
+ */
+
 import { createContext, useContext, useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 
 const AuthContext = createContext();
 
+// Track the user session and load the matching database profile.
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);

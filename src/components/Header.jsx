@@ -1,7 +1,19 @@
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file displays the shared navigation header.
+ * It receives the current route, account state, and shopping cart count.
+ * It shows sign-in links for visitors and account actions for signed-in users.
+ * It only shows the Admin navigation link when the current profile has the admin role.
+ * It renders navigation links, the store logo, and the cart indicator.
+ */
+
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 
+// Update navigation according to route, account role, and cart state.
 export default function Header() {
   const { cartCount } = useCart();
   const { user, profile, signOut } = useAuth();

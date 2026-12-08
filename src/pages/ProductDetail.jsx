@@ -1,3 +1,14 @@
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file displays details for the selected product.
+ * It receives the product ID from the route and loads its record through the API hook.
+ * It checks availability and manages the quantity selected by the visitor.
+ * It calls the shared cart action when an available product is added.
+ * It renders the image, description, price, rating, stock status, and cart controls.
+ */
+
 import { useParams, Link } from 'react-router-dom';
 import { useProducts } from '../lib/products';
 import { useCart } from '../context/CartContext';
@@ -27,6 +38,7 @@ export default function ProductDetail() {
 
   const isOutOfStock = product.availability === 'Out of Stock';
 
+  // Save the chosen quantity in the shared shopping cart.
   const handleAdd = () => {
     addToCart(product, quantity);
     setAdded(true);

@@ -1,3 +1,14 @@
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file provides the new-account registration form.
+ * It receives a name, email, and password from the visitor.
+ * It sends those values to Supabase Auth through the shared authentication context.
+ * It displays an error or success message after the registration request.
+ * It renders the registration fields and a link to the login page.
+ */
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -12,6 +23,7 @@ export default function Register() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // Register through Supabase Auth and display the result.
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");

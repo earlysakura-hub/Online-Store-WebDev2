@@ -1,9 +1,21 @@
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file tests the product REST API without changing the live database.
+ * It sends sample GET, POST, PUT, and DELETE requests to an isolated test server.
+ * It replaces Supabase network responses with controlled test data.
+ * It checks input validation and confirms that unauthorized users cannot change products.
+ * It reports passing or failing test assertions to the Node test runner.
+ */
+
 const test = require("node:test");
 const assert = require("node:assert/strict");
 process.env.VITE_SUPABASE_URL = "https://store.invalid";
 process.env.VITE_SUPABASE_ANON_KEY = "test-only";
 const app = require("./index.cjs");
 
+// Exercise all HTTP methods and check anonymous, regular, and admin access.
 test("HTTP CRUD and role boundaries with isolated Supabase transport", async t => {
   const http = global.fetch;
   const server = app.listen(0, "127.0.0.1");

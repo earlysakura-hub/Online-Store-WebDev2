@@ -1,6 +1,18 @@
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file connects React product pages to the Express REST API.
+ * It receives API paths, HTTP methods, product data, and optional cancellation signals.
+ * It attaches the Supabase access token when an authenticated write is requested.
+ * It converts database product fields into values expected by the interface.
+ * It returns product results, loading states, refresh actions, or error messages.
+ */
+
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
 
+// Send REST requests, including an access token for write methods.
 export async function request(path, method = 'GET', body, signal) {
   const headers = {};
   if (method !== 'GET') {
@@ -17,6 +29,7 @@ export async function request(path, method = 'GET', body, signal) {
   return result;
 }
 
+// Load and normalize product records for React pages.
 export function useProducts(id) {
   const [version, setVersion] = useState(0);
   const [state, setState] = useState({});

@@ -1,3 +1,15 @@
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file provides search, filter, sort, and price controls for the storefront.
+ * It receives available categories, maximum price, and current filter values as props.
+ * It sends user input changes back to the parent page through callback props.
+ * It does not contact the database or modify product records directly.
+ * It renders the controls used to narrow or reorder the visible products.
+ */
+
+// These controlled inputs send changes to the parent catalog page.
 export default function SearchFilter({
   categories, maxPrice, search,
   setSearch,

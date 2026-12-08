@@ -1,3 +1,14 @@
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file provides the account sign-in form.
+ * It receives the email and password entered by the visitor.
+ * It submits those credentials to Supabase Auth through the shared context.
+ * It shows an error when login fails and changes the loading state during the request.
+ * It navigates to the storefront after a successful sign-in.
+ */
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -11,6 +22,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // Sign in with Supabase Auth and display any login errors.
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");

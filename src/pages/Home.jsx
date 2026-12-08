@@ -1,3 +1,14 @@
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file displays the product catalog on the store homepage.
+ * It receives product data and loading states from the REST API hook.
+ * It filters products by search text, category, availability, and maximum price.
+ * It sorts the matching products by name, price, or release date.
+ * It renders matching product cards or a message when no results are available.
+ */
+
 import { useState, useMemo } from 'react';
 import { useProducts } from '../lib/products';
 import ProductCard from '../components/ProductCard';
@@ -11,6 +22,7 @@ export default function Home() {
   const [sortBy, setSortBy] = useState('name-asc');
   const [priceRange, setPriceRange] = useState(null);
 
+  // Apply the current filters and sort settings to loaded products.
   const filteredProducts = useMemo(() => {
     let result = [...products];
 

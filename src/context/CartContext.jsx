@@ -1,7 +1,19 @@
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file manages shared shopping cart data in the browser.
+ * It receives product selections and quantity changes from page components.
+ * It adds, removes, updates, and totals cart items using React state.
+ * It saves the cart in localStorage and restores it when the application opens.
+ * It supplies cart items, totals, and update functions to the interface.
+ */
+
 import { createContext, useContext, useState, useEffect } from 'react';
 
 const CartContext = createContext();
 
+// Restore saved cart items and keep changes in localStorage.
 export function CartProvider({ children }) {
   const [cart, setCart] = useState(() => {
     try {
@@ -16,6 +28,7 @@ export function CartProvider({ children }) {
     localStorage.setItem('sait-store-cart', JSON.stringify(cart));
   }, [cart]);
 
+  // Update the cart when products are added, removed, or changed.
   const addToCart = (product, quantity = 1) => {
     setCart((prev) => {
       const existing = prev.find((item) => item.id === product.id);
