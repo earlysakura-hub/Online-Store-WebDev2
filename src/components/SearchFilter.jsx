@@ -1,7 +1,17 @@
-import { categories } from '../data/products';
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file provides search, filter, sort, and price controls for the storefront.
+ * It receives available categories, maximum price, and current filter values as props.
+ * It sends user input changes back to the parent page through callback props.
+ * It does not contact the database or modify product records directly.
+ * It renders the controls used to narrow or reorder the visible products.
+ */
 
+// These controlled inputs send changes to the parent catalog page.
 export default function SearchFilter({
-  search,
+  categories, maxPrice, search,
   setSearch,
   category,
   setCategory,
@@ -101,8 +111,8 @@ export default function SearchFilter({
           <input
             type="range"
             min="20"
-            max="300"
-            step="10"
+            max={maxPrice}
+            step="1"
             value={priceRange}
             onChange={(e) => setPriceRange(Number(e.target.value))}
             className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"

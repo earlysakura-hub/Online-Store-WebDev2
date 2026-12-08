@@ -1,6 +1,18 @@
+/*
+ * CPRG 306 - CoreSupply Online Store
+ * Team: Xzander Perez, Adeeb Farzi, Lin Shi
+ * Date: December 7, 2026
+ * This file displays the customer's current shopping cart.
+ * It receives cart items, quantities, and totals from the cart context.
+ * It lets visitors change quantities, remove items, or clear the cart.
+ * It calculates the visible total and labels checkout as a demonstration only.
+ * It renders the item list and order summary without taking payments.
+ */
+
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
+// Render cart items and connect quantity and removal controls.
 export default function Cart() {
   const { cart, removeFromCart, updateQuantity, clearCart, cartTotal, cartCount } =
     useCart();
@@ -23,7 +35,7 @@ export default function Cart() {
         </svg>
         <h2 className="text-2xl font-bold text-gray-900 mb-2">Your cart is empty</h2>
         <p className="text-gray-500 mb-8">
-          Looks like you haven't added any products yet.
+          Looks like you haven&apos;t added any products yet.
         </p>
         <Link
           to="/"
