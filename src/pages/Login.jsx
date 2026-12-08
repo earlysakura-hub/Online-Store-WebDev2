@@ -1,0 +1,76 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+
+export default function Login() {
+  const { signIn } = useAuth();
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    const { error } = await signIn(email, password);
+
+    if (error) {
+      setError(error.message);
+    } else {
+      navigate("/");
+    }
+
+    setLoading(false);
+  }
+
+  return (
+    <div className="max-w-md mx-auto px-4 py-12">
+      <h1 className="text-3xl font-bold mb-6">Login</h1>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label className="block mb-1">Email</label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            className="w-full border rounded-lg p-3"
+          />
+        </div>
+
+        <div>
+          <label className="block mb-1">Password</label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            className="w-full border rounded-lg p-3"
+          />
+        </div>
+
+        {error && <p className="text-red-600">{error}</p>}
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full bg-black text-white rounded-lg p-3 hover:bg-gray-800"
+        >
+          {loading ? "Logging in..." : "Login"}
+        </button>
+      </form>
+
+      <p className="mt-5 text-center text-sm">
+        Don&apos;t have an account?{" "}
+        <Link to="/register" className="underline">
+          Register
+        </Link>
+      </p>
+    </div>
+  );
+}

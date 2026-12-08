@@ -75,3 +75,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 >>>>>>> 2ed7117b7c92f1de403134ce8154eddefb907db9
+
+.env.local
