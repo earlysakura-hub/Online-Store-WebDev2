@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-# SAIT Online Store — Frontend
+# Team Retail - CoreSupply - Online Store — Frontend
 
 A clean, responsive online store frontend built with **React**, **Tailwind CSS**, and **React Router**.
 
